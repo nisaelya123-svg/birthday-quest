@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Quest — Dhea & Diya</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Poppins:wght@300;400;500&family=Allura&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Poppins,sans-serif;background:#f8f2ec;color:#4a4a4a;overflow:hidden}
+.page{display:none;height:100vh;padding:20px;justify-content:center;align-items:center}
+.active{display:flex}
+.card{max-width:850px;width:100%;background:rgba(255,255,255,.7);padding:35px;border-radius:28px;text-align:center;box-shadow:0 10px 35px rgba(0,0,0,.08)}
+.title{font-family:"Cormorant Garamond",serif;font-size:3rem;color:#9d5c77}
+.btn{padding:12px 24px;border:none;border-radius:40px;background:#d48aa3;color:#fff;cursor:pointer;margin-top:15px}
+input{padding:12px;border-radius:12px;border:1px solid #ccc}
+.progress{position:fixed;top:0;left:0;width:100%;height:8px;background:#eee}
+.bar{height:100%;width:14%;background:#d48aa3;transition:.4s}
+.envelope{width:300px;height:200px;margin:20px auto;position:relative;cursor:pointer}
+.base{position:absolute;inset:0;background:#e9c9d5;border-radius:10px}
+.top{position:absolute;inset:0;background:#d9a9ba;clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:1s}
+.letter{position:absolute;width:90%;left:5%;top:10%;background:#fff;padding:15px;border-radius:10px;transform:translateY(90px);opacity:0;transition:1s;font-size:13px}
+.open .top{transform:rotateX(180deg)}
+.open .letter{transform:translateY(-50px);opacity:1}
+.sig{font-family:Allura,cursive;font-size:2rem}
+</style>
+</head>
+<body>
+<div class="progress"><div class="bar" id="bar"></div></div>
+
+<audio id="bgMusic" loop>
+<source src="Happy Birthday (Piano Version)(1).mp3" type="audio/mpeg">
+</audio>
+
+<section class="page active" id="p1"><div class="card">
+<div class="title">Birthday Quest</div>
+<p>For Dhea & Diya</p>
+<button class="btn" onclick="go(2)">Open The Story</button>
+</div></section>
+
+<section class="page" id="p2"><div class="card">
+<div class="title">A Letter For You</div>
+<div class="envelope" onclick="openEnv()" id="env">
+<div class="base"></div><div class="top"></div>
+<div class="letter">
+Dear Dhea,<br><br>
+Today's your special day, but honestly... every day with you already feels special.
+Thank you for being you, for always cheering me on and making life lighter.<br><br>
+I love you. More than words can say.
+<div class="sig">Love,<br>Nisa & Aca</div>
+</div></div>
+<button id="cont" class="btn" style="display:none" onclick="go(3)">Continue</button>
+</div></section>
+
+<section class="page" id="p3"><div class="card">
+<div class="title">Mission One</div>
+<p>Dhea & Diya's 23rd Birthday<br>Saturday, 13 July 2026 • 09:30 AM</p>
+<p>Dress Code: Pink & Denim</p>
+<button class="btn" onclick="window.open('https://www.google.com/maps/place/Satu+Kenangan+-+Ahmad+Yani+Sukabumi/')">Open Maps</button>
+<p>Secret Code</p>
+<input id="c1" placeholder="171123"><br>
+<button class="btn" onclick="if(c1.value==='171123')go(4);else alert('Wrong code')">Unlock</button>
+</div></section>
+
+<section class="page" id="p4"><div class="card">
+<div class="title">Movie Time 🎬</div>
+<p>With Your Girls</p>
+<button class="btn" onclick="window.open('https://youtu.be/fPiWQHvSD8E')">Watch Video</button><br>
+<button class="btn" onclick="go(5)">Continue</button>
+</div></section>
+
+<section class="page" id="p5"><div class="card">
+<div class="title">Golden Ticket</div>
+<div style="width:220px;height:220px;background:#eee;margin:auto;border-radius:18px;display:flex;align-items:center;justify-content:center">QR COMING SOON</div>
+<button class="btn" onclick="window.open('https://google.com/maps/place/Moviplex+Bioskop+Sukabumi/')">Open Location</button>
+<p>Secret Code</p>
+<input id="c2" placeholder="061126"><br>
+<button class="btn" onclick="if(c2.value==='061126')go(6);else alert('Wrong code')">Unlock</button>
+</div></section>
+
+<section class="page" id="p6"><div class="card">
+<div class="title">Mission Three</div>
+<p>100K Snack Challenge 🍟</p>
+<button class="btn" onclick="window.open('https://www.google.com/maps/place/Bc+terminal+lama/')">Open Location</button>
+<p>Please take a video vlog</p>
+<p>Secret Code</p>
+<input id="c3" placeholder="2625"><br>
+<button class="btn" onclick="if(c3.value==='2625')go(7);else alert('Wrong code')">Finish Quest</button>
+</div></section>
+
+<section class="page" id="p7"><div class="card">
+<div class="title">Quest Complete ✨</div>
+<p>I hope this little adventure becomes one of your favorite memories.</p>
+<p>Happy Birthday Dhea & Diya ♡</p>
+<div class="sig">Nisa & Aca</div>
+</div></section>
+
+<script>
+function go(n){
+document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+document.getElementById('p'+n).classList.add('active');
+document.getElementById('bar').style.width=(n*14)+'%';
+}
+function openEnv(){
+document.getElementById('env').classList.add('open');
+document.getElementById('cont').style.display='inline-block';
+document.getElementById('bgMusic').play().catch(()=>{});
+}
+</script>
+</body></html>
